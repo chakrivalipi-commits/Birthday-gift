@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #a18cd1);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px 25px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    animation: appear 1s ease;
+    z-index: 2;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+h1 {
+    font-size: clamp(30px, 8vw, 45px);
+    margin-bottom: 15px;
+    text-shadow: 2px 3px 8px #d63384;
+}
+
+.cake {
+    font-size: 85px;
+    margin: 20px 0;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #ff3366;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #e91e63;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -120px;
+    font-size: 45px;
+    animation: float 8s linear infinite;
+    z-index: 1;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+    }
+}
+
+footer {
+    margin-top: 25px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+@media(max-width: 480px) {
+    .card {
+        padding: 30px 18px;
+    }
+    .cake {
+        font-size: 70px;
+    }
+    .message {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎉 Happy Birthday! 🎉</h1>
+
+    <div class="cake">🎂</div>
+
+    <h2>Dear Birthday Star! ❤️</h2>
+
+    <p class="message">
+        May your special day be filled with endless happiness,
+        beautiful memories, laughter and love.
+        <br><br>
+        May all your dreams come true.
+        Keep smiling and shining every day! ✨
+        <br><br>
+        Have an amazing birthday! 🥳
+    </p>
+
+    <button onclick="celebrate()">
+        🎊 Celebrate!
+    </button>
+
+    <footer>
+        
+    </footer>
+</div>
+
+<script>
+// Confetti animation
+function celebrate() {
+    const duration = 4000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 6,
+            angle: 60,
+            spread: 60,
+            origin: { x: 0 }
+        });
+
+        confetti({
+            particleCount: 6,
+            angle: 120,
+            spread: 60,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+}
+
+// Floating balloons
+const balloons = ["🎈", "🎈", "💖", "🎈", "🎉"];
+
+balloons.forEach((item, index) => {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.innerHTML = item;
+    balloon.style.left = Math.random() * 90 + "%";
+    balloon.style.animationDelay = index * 1.5 + "s";
+    document.body.appendChild(balloon);
+});
+
+// Automatic celebration on page load
+window.onload = function() {
+    setTimeout(celebrate, 500);
+};
+</script>
+
+</body>
+</html>
